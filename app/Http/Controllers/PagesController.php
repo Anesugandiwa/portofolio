@@ -3,12 +3,15 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Project;
 
 
 class PagesController extends Controller
 {
     public function index(){
-        return view('welcome');
+        $featuredProjects = Project::latest()->take(3)->get();
+
+        return view('welcome', compact('featuredProjects'));
     }
     public function about(){
         return view('about');

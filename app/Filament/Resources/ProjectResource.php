@@ -6,6 +6,7 @@ use App\Filament\Resources\ProjectResource\Pages;
 use App\Filament\Resources\ProjectResource\RelationManagers;
 use App\Models\Project;
 use Filament\Forms;
+use Filament\Forms\Components\DatePicker;
 use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Form;
 use Filament\Resources\Resource;
@@ -34,11 +35,13 @@ class ProjectResource extends Resource
                 Forms\Components\Textarea::make('technologies_used')
                     ->label('Technologies Used')
                     ->nullable(),
-                Forms\Components\TextInput::make('start_date')
+                DatePicker::make('start_date')
                    ->label('Start Date')
+                   ->native(false)
                    ->nullable(),
-                Forms\Components\TextInput::make('end_date')
+                DatePicker::make('end_date')
                     ->label('End Date')
+                    ->native(false)
                     ->nullable(),
                 Forms\Components\TextInput::make('project_url')
                     ->label('Project URL')

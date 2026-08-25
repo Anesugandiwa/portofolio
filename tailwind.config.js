@@ -12,7 +12,18 @@ export default {
     theme: {
         extend: {
             fontFamily: {
-                sans: ['Figtree', ...defaultTheme.fontFamily.sans],
+                sans: ['Inter', ...defaultTheme.fontFamily.sans],
+                display: ['Syne', ...defaultTheme.fontFamily.sans],
+            },
+            colors: {
+                brand: {
+                    DEFAULT: '#1766AF',
+                    dark: '#0f4d85',
+                    light: '#e8f0fa',
+                },
+            },
+            maxWidth: {
+                '8xl': '90rem',
             },
         },
     },

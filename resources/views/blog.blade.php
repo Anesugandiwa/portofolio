@@ -1,98 +1,44 @@
-@extends('layouts.website')
+@extends('Layouts.website')
+
+@section('title', 'Blog — Anesu Gandiwa')
+
 @section('body')
-    <!-- Blog Section Start -->
-    <section class="bg-white pt-20 pb-[120px]">
-        <br>
-        <div class="container">
 
-            <div class="grid grid-cols-12">
-                <div class="col-span-12" data-aos="flip-down" data-aos-delay="400">
-                    <div class="font-bold font-Syne text-center leading-none flex flex-wrap flex-col gap-y-2 mb-10">
-                        <span class="text-orange text-xl">Blog</span>
-                        <h3 class="text-black-800 text-4xl lg:text-5xl xl:text-[64px] tracking-[-1.5px]">
-                            My blog <span
-                                class="relative z-[1] before:rounded-full before:bg-primary before:block before:absolute before:top-[8px] before:left-[18px] before:-z-[1] before:w-[36px] lg:before:w-[48px] xl:before:w-[64px] before:h-[36px] lg:before:h-[48px] xl:before:h-[64px]">po</span>st
-
-                        </h3>
-                    </div>
-                </div>
+    <section class="py-20 md:py-28">
+        <div class="container-page">
+            <div class="max-w-2xl" data-aos="fade-up">
+                <p class="eyebrow">Blog</p>
+                <h1 class="section-heading mt-3">Notes &amp; writing</h1>
+                <p class="mt-4 text-slate-600">Thoughts on development, tools, and the occasional project write-up.</p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-
-
-                <!-- Blog Item Start -->
-                <div data-aos="zoom-in-up" data-aos-delay="600">
-                    <div class="rounded-[20px] overflow-hidden mb-6">
-                        <img class="w-full" src="assets/images/blog/blog1.png" alt="blog image">
-                    </div>
-                    <div class="flex flex-wrap flex-col gap-3">
-                        <ul class="flex flex-wrap text-sm font-normal font-Inter leading-tight">
-                            <li class="relative z-[1] before:rounded-full before:bg-black-800 before:block before:absolute before:top-[50%] before:translate-y-[-50%] before:left-[15px] before:-z-[1] before:w-[6px] before:h-[6px] pl-[30px]">
-                                <a class="text-black-text-800" href="#">Web development</a>
-                            </li>
-                            <li class="relative z-[1] before:rounded-full before:bg-orange before:block before:absolute before:top-[50%] before:translate-y-[-50%] before:left-[15px] before:-z-[1] before:w-[6px] before:h-[6px] pl-[30px]">
-                                <a class="text-orange" href="#">03 May 2019</a>
-                            </li>
-
-                        </ul>
-                        <div class="flex justify-between items-end text-black-800 hover:text-orange group">
-                            <h4 class="font-bold font-Syne transition-all leading-8 text-[18px] md:text-[20px] 2xl:text-[22px]">
-                                <a href="blog-details.html">for your websites development get intouch with me
-                                </a>
-                            </h4>
-                            <a class="group-hover:animate-arrow-move-up" href="blog-details.html">
-                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
-                                </svg>
-
-                            </a>
+            <div class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+                @foreach ([
+                    ['image' => 'web.jpg', 'category' => 'Web development', 'date' => '03 May 2019', 'title' => 'For your websites development, get in touch with me'],
+                    ['image' => 'tools.jpg', 'category' => 'Networking', 'date' => '03 May 2019', 'title' => 'For your network problems, I am here for your solutions'],
+                ] as $post)
+                    <article class="card overflow-hidden !p-0" data-aos="fade-up" data-aos-delay="{{ $loop->index * 150 }}">
+                        <div class="aspect-video overflow-hidden bg-slate-100">
+                            <img src="{{ asset('assets/images/' . $post['image']) }}" alt="{{ $post['title'] }}" class="h-full w-full object-cover">
                         </div>
-                    </div>
-                </div>
-                <!-- Blog Item End -->
-                <!-- Blog Item Start -->
-                <div data-aos="zoom-in-up" data-aos-delay="1000">
-                    <div class="rounded-[20px] overflow-hidden mb-6">
-                        <img class="w-full" src="assets/images/blog/blog3.png" alt="blog image">
-                    </div>
-                    <div class="flex flex-wrap flex-col gap-3">
-                        <ul class="flex flex-wrap text-sm font-normal font-Inter leading-tight">
-                            <li class="relative z-[1] before:rounded-full before:bg-black-800 before:block before:absolute before:top-[50%] before:translate-y-[-50%] before:left-[15px] before:-z-[1] before:w-[6px] before:h-[6px] pl-[30px]">
-                                <a class="text-black-text-800" href="#">cable termination</a>
-                            </li>
-                            <li class="relative z-[1] before:rounded-full before:bg-orange before:block before:absolute before:top-[50%] before:translate-y-[-50%] before:left-[15px] before:-z-[1] before:w-[6px] before:h-[6px] pl-[30px]">
-                                <a class="text-orange" href="#">03 May 2019</a>
-                            </li>
-
-                        </ul>
-                        <div class="flex justify-between items-end text-black-800 hover:text-orange group">
-                            <h4 class="font-bold font-Syne transition-all leading-8 text-[18px] md:text-[20px] 2xl:text-[22px]">
-                                <a href="blog-details.html">For your network problems, i am here for your solutions
-                                </a>
-                            </h4>
-                            <a class="group-hover:animate-arrow-move-up" href="blog-details.html">
-                                <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M30.8839 9.11612C31.372 9.60427 31.372 10.3957 30.8839 10.8839L10.8839 30.8839C10.3957 31.372 9.60427 31.372 9.11612 30.8839C8.62796 30.3957 8.62796 29.6043 9.11612 29.1161L29.1161 9.11612C29.6043 8.62796 30.3957 8.62796 30.8839 9.11612Z" fill="currentColor" fill-opacity="0.9" />
-                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M12.5 10C12.5 9.30964 13.0596 8.75 13.75 8.75H30C30.6904 8.75 31.25 9.30964 31.25 10V26.25C31.25 26.9404 30.6904 27.5 30 27.5C29.3096 27.5 28.75 26.9404 28.75 26.25V11.25H13.75C13.0596 11.25 12.5 10.6904 12.5 10Z" fill="currentColor" fill-opacity="0.9" />
+                        <div class="p-6">
+                            <div class="flex items-center gap-3 text-xs font-medium text-slate-500">
+                                <span>{{ $post['category'] }}</span>
+                                <span class="h-1 w-1 rounded-full bg-slate-300"></span>
+                                <span>{{ $post['date'] }}</span>
+                            </div>
+                            <h2 class="mt-3 text-lg font-semibold leading-snug text-slate-900">{{ $post['title'] }}</h2>
+                            <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand">
+                                Read more
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M7 17L17 7M7 7h10v10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                                 </svg>
-
-                            </a>
+                            </span>
                         </div>
-                    </div>
-                </div>
-                <!-- Blog Item End -->
+                    </article>
+                @endforeach
             </div>
         </div>
     </section>
 
-
-
-
-
-
-
-
 @endsection
-

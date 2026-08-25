@@ -510,31 +510,26 @@ video {
 }
 .container {
     max-width: 100%;
-    color:white;
 }
 
 @media (min-width: 576px) {
     .container {
         max-width: 100%;
-        color:white;
     }
 }
 @media (min-width: 768px) {
     .container {
         max-width: 100%;
-        color:white;
     }
 }
 @media (min-width: 992px) {
     .container {
         max-width: 100%;
-        color:white;
     }
 }
 @media (min-width: 1280px) {
     .container {
         max-width: 1200px;
-        color:white;
     }
 }
 @media (min-width: 1440px) {
@@ -1241,7 +1236,7 @@ video {
 
 .bg-white {
     --tw-bg-opacity: 1;
-    background-color: #00264d;
+    background-color: rgb(255 255 255/var(--tw-bg-opacity));
 }
 
 .fill-primary {
@@ -1321,7 +1316,6 @@ video {
 .py-\[120px\] {
     padding-top: 120px;
     padding-bottom: 120px;
-    background-color: white;
 }
 
 .py-\[6px\] {
@@ -1361,7 +1355,6 @@ video {
 
 .pb-\[120px\] {
     padding-bottom: 120px;
-    background-color: #00264d;
 }
 
 .pb-\[125px\] {
@@ -1819,7 +1812,7 @@ body.offcanvas-open {
     font-size: 1.125rem;
     font-weight: 400;
     line-height: 1.75rem;
-    color: white;
+    color: rgba(8, 8, 8, 0.6);
 }
 
 .strock-text {
@@ -2741,4 +2734,41 @@ a {
     .\33 xl\:pl-\[17\%\] {
         padding-left: 17%;
     }
+}
+
+/* Contrast fix: .bg-secondary / .featured-properties render a dark navy
+   background. Give them a white default text color (previously provided by
+   a site-wide ".container { color: white }" rule that also broke text on
+   every genuinely light/white section, so that's been removed in favor of
+   this scoped version). text-black-800 / text-black-text-800 /
+   text-black-text-600 / .paragraph were written for light backgrounds and
+   need an explicit override since their own color rule otherwise wins over
+   inherited white. */
+.bg-secondary,
+.featured-properties {
+    color: #fff;
+}
+.bg-secondary .text-black-800,
+.featured-properties .text-black-800 {
+    color: #fff;
+}
+.bg-secondary .text-black-text-800,
+.featured-properties .text-black-text-800,
+.bg-secondary .text-black-text-600,
+.featured-properties .text-black-text-600 {
+    color: rgba(255, 255, 255, 0.7);
+}
+.bg-secondary .paragraph,
+.featured-properties .paragraph {
+    color: rgba(255, 255, 255, 0.85);
+}
+/* Cards inside these sections turn solid white on hover, so their text
+   needs to flip back to dark at that point. */
+.bg-secondary .bg-black-500:hover .text-black-800,
+.featured-properties .bg-black-500:hover .text-black-800,
+.bg-secondary .bg-black-500:hover .text-black-text-800,
+.featured-properties .bg-black-500:hover .text-black-text-800,
+.bg-secondary .bg-black-500:hover .paragraph,
+.featured-properties .bg-black-500:hover .paragraph {
+    color: #080808;
 }
