@@ -24,7 +24,15 @@
                     @foreach ($projects as $project)
                         <article class="card overflow-hidden !p-0" data-aos="fade-up" data-aos-delay="{{ $loop->index * 150 }}">
                             <div class="aspect-video overflow-hidden bg-slate-100">
-                                <img src="{{ Storage::url($project->image) }}" alt="{{ $project->name_of_project }}" class="h-full w-full object-cover">
+                                @if($project->image)
+                                    <img src="{{ Storage::url($project->image) }}" alt="{{ $project->name_of_project }}" class="h-full w-full object-cover">
+                                @else
+                                    <div class="flex h-full w-full items-center justify-center bg-brand">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white/80">
+                                            <path d="M9.5 8L6 12l3.5 4M14.5 8L18 12l-3.5 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                @endif
                             </div>
                             <div class="p-6">
                                 <h2 class="text-lg font-semibold text-slate-900">{{ $project->name_of_project }}</h2>
@@ -38,14 +46,11 @@
                                         @endforeach
                                     </div>
                                 @endif
-                                <div class="mt-5 flex items-center gap-4 border-t border-slate-100 pt-5 text-sm font-semibold">
-                                    @if($project->project_url)
+                                @if($project->project_url)
+                                    <div class="mt-5 flex items-center gap-4 border-t border-slate-100 pt-5 text-sm font-semibold">
                                         <a href="{{ $project->project_url }}" target="_blank" rel="noopener" class="text-brand hover:text-brand-dark">Live site</a>
-                                    @endif
-                                    @if($project->github_url)
-                                        <a href="{{ $project->github_url }}" target="_blank" rel="noopener" class="text-slate-600 hover:text-slate-900">Source code</a>
-                                    @endif
-                                </div>
+                                    </div>
+                                @endif
                             </div>
                         </article>
                     @endforeach

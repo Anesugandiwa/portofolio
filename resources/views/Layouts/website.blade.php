@@ -6,7 +6,7 @@
     <title>@yield('title', 'Anesu Gandiwa — Software Engineer')</title>
     <meta name="description" content="@yield('description', 'Anesu Gandiwa is a software engineer based in Harare, Zimbabwe, building web applications with Laravel, Vue, and Python.')">
 
-    <link rel="icon" href="{{ asset('assets/images/img1.jpg') }}">
+    <link rel="icon" href="{{ asset('assets/images/favicon.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

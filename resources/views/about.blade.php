@@ -8,11 +8,15 @@
     <section class="border-b border-slate-200 bg-white">
         <div class="container-page grid gap-12 py-20 md:grid-cols-2 md:py-28">
             <div class="relative" data-aos="fade-right">
-                <div class="absolute -inset-6 -z-10 rounded-[3rem] "></div>
-                <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
-                    <img src="{{ asset('assets/images/gude.jpeg') }}" alt="Anesu Gandiwa" class="h-full w-full object-cover object-top">
+                <div class="absolute -inset-6 -z-10 rounded-[3rem] bg-brand/90 [clip-path:ellipse(60%_55%_at_40%_45%)]"></div>
+                <div class="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-100">
+                    <div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px); background-size: 22px 22px;"></div>
+                    <div class="relative text-center">
+                        <span class="font-display text-8xl font-extrabold leading-none text-brand">AG</span>
+                        <p class="mt-4 text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">Software<br>Engineer</p>
+                    </div>
                 </div>
-                <div class="absolute -bottom-6 -right-6 rounded-xl bg-white p-5 shadow-lg" data-aos="fade-up" data-aos-delay="400">
+                <div class="absolute -bottom-6 -right-6 rounded-xl bg-white/80 p-5 shadow-lg ring-1 ring-white/60 backdrop-blur-md" data-aos="fade-up" data-aos-delay="400">
                     <p class="font-display text-3xl font-bold text-slate-900">2+</p>
                     <p class="mt-1 text-sm text-slate-500">Years of<br>experience</p>
                 </div>
@@ -86,21 +90,11 @@
 
             <div class="mt-10" data-aos="fade-up" data-aos-delay="250">
                 <div id="experience_tab" data-tab-panel>
-                    <div class="card max-w-2xl">
-                        <div class="flex items-start justify-between">
-                            <p class="text-sm text-slate-500">2016 — Present</p>
-                            <span class="rounded-full bg-brand-light px-3 py-1 text-xs font-semibold text-brand">CURRENT</span>
-                        </div>
-                        <h3 class="mt-3 text-lg font-semibold text-slate-900">PHP Developer</h3>
-                        <p class="mt-1 text-sm text-slate-500">Axtra</p>
-                    </div>
+                    @include('partials.resume-experience')
                 </div>
 
                 <div id="education_tab" data-tab-panel class="hidden">
-                    <div class="card max-w-2xl">
-                        <p class="text-sm text-slate-500">2008 — 2011</p>
-                        <h3 class="mt-2 text-lg font-semibold text-slate-900">BA Computer Science</h3>
-                    </div>
+                    @include('partials.resume-education')
                 </div>
 
                 <div id="skills_tab" data-tab-panel class="hidden">

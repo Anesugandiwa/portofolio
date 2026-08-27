@@ -39,7 +39,7 @@
     }
 
     .card {
-        @apply rounded-xl border border-slate-200 bg-white p-6 transition-shadow hover:shadow-md;
+        @apply rounded-xl border border-slate-200 bg-white/90 p-6 shadow-sm backdrop-blur-sm transition-shadow hover:shadow-md;
     }
 
     .nav-link {
@@ -59,7 +59,7 @@
     }
 
     .tab-btn {
-        @apply bg-white text-slate-600 border border-slate-200 hover:text-brand;
+        @apply bg-white/80 text-slate-600 border border-slate-200 backdrop-blur-sm hover:text-brand;
     }
 
     .tab-btn.is-active {

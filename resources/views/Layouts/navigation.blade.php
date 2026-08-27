@@ -7,10 +7,9 @@
         ['label' => 'Contact', 'route' => 'contact'],
     ];
 @endphp
-<header class="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur">
+<header class="sticky top-0 z-40 border-b border-white/40 bg-white/70 backdrop-blur-lg">
     <div class="container-page flex h-20 items-center justify-between">
         <a href="{{ route('welcome') }}" class="flex items-center gap-3">
-            <!-- <img src="{{ asset('assets/images/img1.jpg') }}" alt="Anesu Gandiwa" class="h-10 w-10 rounded-full object-cover"> -->
             <span class="font-display text-base font-bold tracking-tight text-slate-900">Anesu Gandiwa</span>
         </a>
 
@@ -33,7 +32,7 @@
         </button>
     </div>
 
-    <div id="mobile-menu" class="hidden border-t border-slate-200 bg-white md:hidden">
+    <div id="mobile-menu" class="hidden border-t border-white/40 bg-white/80 backdrop-blur-lg md:hidden">
         <nav class="container-page flex flex-col gap-1 py-4">
             @foreach ($navLinks as $link)
                 <a href="{{ route($link['route']) }}" class="rounded-md px-3 py-3 text-sm font-medium {{ request()->routeIs($link['route']) ? 'bg-slate-100 text-slate-900' : 'text-slate-600' }}">

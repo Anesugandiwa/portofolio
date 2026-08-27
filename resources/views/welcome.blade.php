@@ -37,11 +37,15 @@
                 </div>
             </div>
             <div class="relative mx-auto w-full max-w-sm md:max-w-none" data-aos="fade-left" data-aos-delay="200">
-                <div class="absolute -inset-6 -z-10 rounded-[3rem] "></div>
-                <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100">
-                    <img src="{{ asset('assets/images/ane.jpeg') }}" alt="Anesu Gandiwa" class="h-full w-full object-cover object-top">
+                <div class="absolute -inset-6 -z-10 rounded-[3rem] bg-brand/90 [clip-path:ellipse(60%_55%_at_60%_45%)]"></div>
+                <div class="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-100">
+                    <div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px); background-size: 22px 22px;"></div>
+                    <div class="relative text-center">
+                        <span class="font-display text-8xl font-extrabold leading-none text-brand">AG</span>
+                        <p class="mt-4 text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">Software<br>Engineer</p>
+                    </div>
                 </div>
-                <div class="absolute -bottom-6 -left-6 rounded-xl bg-white p-5 shadow-lg" data-aos="fade-up" data-aos-delay="500">
+                <div class="absolute -bottom-6 -left-6 rounded-xl bg-white/80 p-5 shadow-lg ring-1 ring-white/60 backdrop-blur-md" data-aos="fade-up" data-aos-delay="500">
                     <p class="font-display text-3xl font-bold text-slate-900">2+</p>
                     <p class="mt-1 text-sm text-slate-500">Years of<br>experience</p>
                 </div>
@@ -70,14 +74,12 @@
                 <p class="mt-4 text-slate-600">A snapshot of what I work on day to day.</p>
             </div>
 
-            <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="mt-12 grid gap-6 sm:grid-cols-2">
                 @foreach ([
                     ['Mobile app design', 'Designing and prototyping mobile-first interfaces.'],
                     ['Web &amp; Webflow development', 'Building and shipping responsive websites.'],
                     ['Network administration', 'Setting up and maintaining network infrastructure.'],
                     ['Interaction design', 'Crafting intuitive, user-friendly product flows.'],
-                    ['Coding for kids', 'Teaching the fundamentals of programming.'],
-                    ['Maths tutoring', 'One-on-one maths tuition and problem solving.'],
                 ] as [$title, $desc])
                     <div class="card" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
                         <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-light text-brand">
@@ -96,8 +98,13 @@
     {{-- About teaser --}}
     <section class="border-y border-slate-200 bg-slate-50 py-20 md:py-28">
         <div class="container-page grid items-center gap-12 md:grid-cols-2">
-            <div class="aspect-[4/5] overflow-hidden rounded-2xl bg-slate-100" data-aos="fade-right">
-                <img src="{{ asset('assets/images/gude.jpeg') }}" alt="Anesu Gandiwa" class="h-full w-full object-cover object-top">
+            <div class="grid aspect-[4/5] grid-cols-2 gap-4" data-aos="fade-right">
+                @foreach ([['2+', 'Years experience'], ['10+', 'Projects delivered'], ['5', 'Core technologies'], ['100%', 'Committed to quality']] as [$value, $label])
+                    <div class="flex flex-col items-center justify-center rounded-2xl bg-white/70 p-6 text-center shadow-sm ring-1 ring-white/50 backdrop-blur-md">
+                        <p class="font-display text-4xl font-bold text-brand">{{ $value }}</p>
+                        <p class="mt-2 text-sm text-slate-500">{{ $label }}</p>
+                    </div>
+                @endforeach
             </div>
             <div data-aos="fade-left">
                 <p class="eyebrow">About me</p>
@@ -122,6 +129,31 @@
         </div>
     </section>
 
+    {{-- Resume --}}
+    <section class="bg-brand-light/60 py-20 md:py-28">
+        <div class="container-page" data-tabs>
+            <div class="max-w-2xl" data-aos="fade-up">
+                <p class="eyebrow">Resume</p>
+                <h2 class="section-heading mt-3">Experience &amp; education</h2>
+            </div>
+
+            <div class="mt-10 flex flex-wrap gap-2" data-aos="fade-up" data-aos-delay="150">
+                <button type="button" data-tab-target="home_experience_tab" class="tab-btn is-active rounded-md px-5 py-2.5 text-sm font-semibold transition-colors">Experience</button>
+                <button type="button" data-tab-target="home_education_tab" class="tab-btn rounded-md px-5 py-2.5 text-sm font-semibold transition-colors">Education</button>
+            </div>
+
+            <div class="mt-10" data-aos="fade-up" data-aos-delay="250">
+                <div id="home_experience_tab" data-tab-panel>
+                    @include('partials.resume-experience')
+                </div>
+
+                <div id="home_education_tab" data-tab-panel class="hidden">
+                    @include('partials.resume-education')
+                </div>
+            </div>
+        </div>
+    </section>
+
     {{-- Featured work --}}
     <section class="py-20 md:py-28">
         <div class="container-page">
@@ -138,7 +170,15 @@
                     @foreach ($featuredProjects as $project)
                         <a href="{{ $project->project_url ?: '#' }}" target="_blank" rel="noopener" class="card block overflow-hidden !p-0" data-aos="fade-up" data-aos-delay="{{ $loop->index * 150 }}">
                             <div class="aspect-video overflow-hidden bg-slate-100">
-                                <img src="{{ Storage::url($project->image) }}" alt="{{ $project->name_of_project }}" class="h-full w-full object-cover transition-transform duration-500 hover:scale-105">
+                                @if($project->image)
+                                    <img src="{{ Storage::url($project->image) }}" alt="{{ $project->name_of_project }}" class="h-full w-full object-cover transition-transform duration-500 hover:scale-105">
+                                @else
+                                    <div class="flex h-full w-full items-center justify-center bg-brand">
+                                        <svg width="40" height="40" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="text-white/80">
+                                            <path d="M9.5 8L6 12l3.5 4M14.5 8L18 12l-3.5 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                                        </svg>
+                                    </div>
+                                @endif
                             </div>
                             <div class="p-6">
                                 <h3 class="text-lg font-semibold text-slate-900">{{ $project->name_of_project }}</h3>

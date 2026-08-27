@@ -46,9 +46,6 @@ class ProjectResource extends Resource
                 Forms\Components\TextInput::make('project_url')
                     ->label('Project URL')
                     ->nullable(),
-                Forms\Components\TextInput::make('github_url')
-                    ->label('Github URL')
-                    ->nullable(),
                 FileUpload::make('image')
                     ->image()
                     ->disk('public')
@@ -67,7 +64,6 @@ class ProjectResource extends Resource
                 Tables\Columns\TextColumn::make('start_date')->label('Start Date'),
                 Tables\Columns\TextColumn::make('end_date')->label('End Date'),
                 Tables\Columns\TextColumn::make('project_url')->label('Project URL'),
-                Tables\Columns\TextColumn::make('github_url')->label('Github URL'),
                 Tables\Columns\ImageColumn::make('image')->label('Image')->disk('public'),
             ])
             ->filters([
