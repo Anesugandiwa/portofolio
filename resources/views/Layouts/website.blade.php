@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>@yield('title', 'Anesu Gandiwa — Software Engineer')</title>
-    <meta name="description" content="@yield('description', 'Anesu Gandiwa is a software engineer based in Harare, Zimbabwe, building web applications with Laravel, Vue, and Python.')">
+    <meta name="description" content="@yield('description', 'Anesu Gandiwa is a software engineer based in Harare, Zimbabwe, building web applications with Laravel, Spring Boot, Angular, Vue, and Flutter.')">
 
     <link rel="icon" href="{{ asset('assets/images/favicon.png') }}">
 

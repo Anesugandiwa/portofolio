@@ -46,7 +46,7 @@
                     </div>
                 </div>
                 <div class="absolute -bottom-6 -left-6 rounded-xl bg-white/80 p-5 shadow-lg ring-1 ring-white/60 backdrop-blur-md" data-aos="fade-up" data-aos-delay="500">
-                    <p class="font-display text-3xl font-bold text-slate-900">2+</p>
+                    <p class="font-display text-3xl font-bold text-slate-900">3+</p>
                     <p class="mt-1 text-sm text-slate-500">Years of<br>experience</p>
                 </div>
             </div>
@@ -56,7 +56,7 @@
     {{-- Stats --}}
     <section class="border-b border-slate-200 bg-brand-light/60">
         <div class="container-page grid grid-cols-2 gap-8 py-12 sm:grid-cols-4">
-            @foreach ([['2+', 'Years experience'], ['10+', 'Projects delivered'], ['5', 'Core technologies'], ['Zimbabwe', 'Based in Harare']] as [$value, $label])
+            @foreach ([['3+', 'Years experience'], ['4', 'Featured projects'], ['6', 'Core technologies'], ['Zimbabwe', 'Based in Harare']] as [$value, $label])
                 <div class="text-center" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
                     <p class="font-display text-2xl font-bold text-slate-900 sm:text-3xl">{{ $value }}</p>
                     <p class="mt-1 text-sm text-slate-500">{{ $label }}</p>
@@ -74,12 +74,11 @@
                 <p class="mt-4 text-slate-600">A snapshot of what I work on day to day.</p>
             </div>
 
-            <div class="mt-12 grid gap-6 sm:grid-cols-2">
+            <div class="mt-12 grid gap-6 md:grid-cols-3">
                 @foreach ([
-                    ['Mobile app design', 'Designing and prototyping mobile-first interfaces.'],
-                    ['Web &amp; Webflow development', 'Building and shipping responsive websites.'],
-                    ['Network administration', 'Setting up and maintaining network infrastructure.'],
-                    ['Interaction design', 'Crafting intuitive, user-friendly product flows.'],
+                    ['Full-stack web development', 'Building web applications end to end with Laravel, Spring Boot, Vue.js and Angular.'],
+                    ['Mobile app development', 'Building cross-platform mobile apps with Flutter.'],
+                    ['Bank integrations', 'Connecting multiple bank accounts into one platform for balances, statements and payments.'],
                 ] as [$title, $desc])
                     <div class="card" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
                         <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-light text-brand">
@@ -99,7 +98,7 @@
     <section class="border-y border-slate-200 bg-slate-50 py-20 md:py-28">
         <div class="container-page grid items-center gap-12 md:grid-cols-2">
             <div class="grid aspect-[4/5] grid-cols-2 gap-4" data-aos="fade-right">
-                @foreach ([['2+', 'Years experience'], ['10+', 'Projects delivered'], ['5', 'Core technologies'], ['100%', 'Committed to quality']] as [$value, $label])
+                @foreach ([['3+', 'Years experience'], ['4', 'Featured projects'], ['6', 'Core technologies'], ['100%', 'Committed to quality']] as [$value, $label])
                     <div class="flex flex-col items-center justify-center rounded-2xl bg-white/70 p-6 text-center shadow-sm ring-1 ring-white/50 backdrop-blur-md">
                         <p class="font-display text-4xl font-bold text-brand">{{ $value }}</p>
                         <p class="mt-2 text-sm text-slate-500">{{ $label }}</p>
@@ -115,7 +114,7 @@
                     to deliver meticulously planned, thought-out solutions.
                 </p>
                 <div class="mt-6 flex flex-wrap gap-2">
-                    @foreach (['Laravel', 'Vue.js', 'PHP', 'MySQL', 'Python', 'JavaScript'] as $tech)
+                    @foreach (['Laravel', 'Spring Boot', 'Vue.js', 'Angular', 'Flutter', 'MySQL'] as $tech)
                         <span class="rounded-full border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-700">{{ $tech }}</span>
                     @endforeach
                 </div>

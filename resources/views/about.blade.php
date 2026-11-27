@@ -17,7 +17,7 @@
                     </div>
                 </div>
                 <div class="absolute -bottom-6 -right-6 rounded-xl bg-white/80 p-5 shadow-lg ring-1 ring-white/60 backdrop-blur-md" data-aos="fade-up" data-aos-delay="400">
-                    <p class="font-display text-3xl font-bold text-slate-900">2+</p>
+                    <p class="font-display text-3xl font-bold text-slate-900">3+</p>
                     <p class="mt-1 text-sm text-slate-500">Years of<br>experience</p>
                 </div>
             </div>
@@ -27,7 +27,7 @@
                 <p class="mt-2 text-lg font-medium text-slate-500">Software Engineer</p>
 
                 <p class="mt-6 leading-7 text-slate-600">
-                    A software engineer with over two years in the game, proud of the work I've shipped and
+                    A software engineer with over three years in the game, proud of the work I've shipped and
                     ready to take on the next challenge.
                 </p>
                 <p class="mt-4 leading-7 text-slate-600">
@@ -49,7 +49,7 @@
                     </div>
                     <div>
                         <dt class="text-slate-500">Experience</dt>
-                        <dd class="mt-1 font-medium text-slate-900">2+ years</dd>
+                        <dd class="mt-1 font-medium text-slate-900">3+ years</dd>
                     </div>
                     <div>
                         <dt class="text-slate-500">Availability</dt>
@@ -99,14 +99,18 @@
 
                 <div id="skills_tab" data-tab-panel class="hidden">
                     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                        @foreach ([['Laravel', 70], ['Vue JS', 60], ['MySQL', 80], ['Python', 80], ['Framer', 80]] as [$skill, $pct])
+                        @foreach ([
+                            ['Backend', ['Laravel', 'PHP', 'Spring Boot', 'Python']],
+                            ['Frontend', ['Vue.js', 'Angular', 'JavaScript']],
+                            ['Mobile', ['Flutter']],
+                            ['Data', ['MySQL']],
+                        ] as [$group, $skills])
                             <div class="card" data-aos="fade-up" data-aos-delay="{{ $loop->index * 100 }}">
-                                <div class="flex items-center justify-between">
-                                    <h3 class="font-semibold text-slate-900">{{ $skill }}</h3>
-                                    <span class="text-sm text-slate-500">{{ $pct }}%</span>
-                                </div>
-                                <div class="mt-3 h-1.5 w-full rounded-full bg-slate-100">
-                                    <div class="h-1.5 rounded-full bg-brand" style="width: {{ $pct }}%"></div>
+                                <h3 class="font-semibold text-slate-900">{{ $group }}</h3>
+                                <div class="mt-4 flex flex-wrap gap-2">
+                                    @foreach ($skills as $skill)
+                                        <span class="rounded-full border border-slate-200 bg-slate-50 px-2.5 py-1 text-xs font-medium text-slate-600">{{ $skill }}</span>
+                                    @endforeach
                                 </div>
                             </div>
                         @endforeach

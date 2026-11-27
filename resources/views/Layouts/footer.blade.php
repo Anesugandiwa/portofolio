@@ -4,7 +4,7 @@
             <div>
                 <span class="text-base font-bold text-white">Anesu Gandiwa</span>
                 <p class="mt-3 max-w-xs text-sm leading-6 text-slate-400">
-                    Software engineer based in Harare, Zimbabwe, building web applications with Laravel, Vue and Python.
+                    Software engineer based in Harare, Zimbabwe, building web applications with Laravel, Spring Boot, Angular, Vue and Flutter.
                 </p>
                 <div class="mt-5 flex items-center gap-4">
                     <a href="https://www.linkedin.com/feed/in/anesu-gandiwa" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-slate-400 transition-colors hover:text-white">
