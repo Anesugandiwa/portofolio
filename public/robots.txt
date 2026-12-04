@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /admin
 
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+Sitemap: https://anesugandiwa.co.zw/sitemap.xml
