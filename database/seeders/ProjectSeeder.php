@@ -33,6 +33,18 @@ class ProjectSeeder extends Seeder
                 'description' => 'An online learning platform where individuals can take courses and tutors can upload their own content. Tutors earn points as more learners enrol in their courses, and can redeem those points as cash at any ZB Bank branch.',
                 'technologies_used' => null,
             ],
+            [
+                'name_of_project' => 'FreeTrader',
+                'description' => 'An end-to-end agricultural marketplace connecting farmers and buyers across Africa, with warehouse, transport and cold-chain management, agri-financing tools, KYC onboarding and ZB Smile & Pay payments.',
+                'technologies_used' => null,
+                'project_url' => 'https://freetrader.africa/',
+            ],
+            [
+                'name_of_project' => 'Omni Learning Platform',
+                'description' => 'An online learning platform built at Omnix, where learners can take courses and manage their learning in one place.',
+                'technologies_used' => 'Laravel, Vue.js, MySQL',
+                'project_url' => 'https://omni-learning.com/',
+            ],
         ];
 
         foreach ($projects as $project) {

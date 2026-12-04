@@ -1,6 +1,7 @@
 @extends('Layouts.website')
 
 @section('title', 'Anesu Gandiwa — Software Engineer')
+@section('description', 'Anesu Gandiwa is a software engineer in Harare, Zimbabwe. Explore his portfolio of web, mobile and chatbot projects built with Laravel, Spring Boot, Angular, Vue and Flutter.')
 
 @section('body')
 
@@ -39,11 +40,10 @@
             <div class="relative mx-auto w-full max-w-sm md:max-w-none" data-aos="fade-left" data-aos-delay="200">
                 <div class="absolute -inset-6 -z-10 rounded-[3rem] bg-brand/90 [clip-path:ellipse(60%_55%_at_60%_45%)]"></div>
                 <div class="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-2xl bg-white shadow-xl ring-1 ring-slate-100">
-                    <div class="absolute inset-0 opacity-50" style="background-image: radial-gradient(#cbd5e1 1.5px, transparent 1.5px); background-size: 22px 22px;"></div>
-                    <div class="relative text-center">
-                        <span class="font-display text-8xl font-extrabold leading-none text-brand">AG</span>
-                        <p class="mt-4 text-xs font-semibold uppercase tracking-[0.35em] text-slate-400">Software<br>Engineer</p>
-                    </div>
+                    <picture class="h-full w-full">
+                        <source srcset="{{ asset('assets/images/me.webp') }}" type="image/webp">
+                        <img src="{{ asset('assets/images/me.jpeg') }}" alt="Anesu Gandiwa, software engineer based in Harare, Zimbabwe" width="720" height="960" fetchpriority="high" decoding="async" class="h-full w-full object-cover">
+                    </picture>
                 </div>
                 <div class="absolute -bottom-6 -left-6 rounded-xl bg-white/80 p-5 shadow-lg ring-1 ring-white/60 backdrop-blur-md" data-aos="fade-up" data-aos-delay="500">
                     <p class="font-display text-3xl font-bold text-slate-900">3+</p>

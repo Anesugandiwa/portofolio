@@ -1,6 +1,7 @@
 @extends('Layouts.website')
 
 @section('title', 'Projects — Anesu Gandiwa')
+@section('description', 'Projects by Anesu Gandiwa: web applications, mobile apps and chatbots built with Laravel, Spring Boot, Angular, Vue and Flutter.')
 
 @section('body')
 

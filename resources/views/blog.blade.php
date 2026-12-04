@@ -1,6 +1,7 @@
 @extends('Layouts.website')
 
 @section('title', 'Blog — Anesu Gandiwa')
+@section('description', 'Notes and writing by Anesu Gandiwa on software development, tools and project write-ups.')
 
 @section('body')
 

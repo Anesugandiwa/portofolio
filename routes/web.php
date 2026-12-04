@@ -18,3 +18,12 @@ Route::get('/blog',[PagesController::class,'blog'])->name('blog');
 
 
 Route::get('/projects_details',[ProjectController::class, 'index'])->name('projects_details');
+
+Route::get('/sitemap.xml', function () {
+    $pages = ['welcome', 'about', 'projects_details', 'blog', 'contact'];
+    $xml = '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">';
+    foreach ($pages as $name) {
+        $xml .= '<url><loc>' . e(route($name)) . '</loc><priority>' . ($name === 'welcome' ? '1.0' : '0.8') . '</priority></url>';
+    }
+    return response($xml . '</urlset>', 200, ['Content-Type' => 'application/xml']);
+})->name('sitemap');
