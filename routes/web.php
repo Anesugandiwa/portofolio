@@ -17,7 +17,8 @@ Route::get('/about',[PagesController::class,'about'])->name('about');
 Route::get('/blog',[PagesController::class,'blog'])->name('blog');
 
 
-Route::get('/projects_details',[ProjectController::class, 'index'])->name('projects_details');
+Route::get('/projects',[ProjectController::class, 'index'])->name('projects_details');
+Route::permanentRedirect('/projects_details', '/projects');
 
 Route::get('/sitemap.xml', function () {
     $pages = ['welcome', 'about', 'projects_details', 'blog', 'contact'];

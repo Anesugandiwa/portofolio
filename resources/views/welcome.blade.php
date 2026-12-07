@@ -25,7 +25,7 @@
                     <a href="{{ route('projects_details') }}" class="btn-secondary">View my work</a>
                 </div>
                 <div class="mt-10 flex items-center gap-5">
-                    <a href="https://www.linkedin.com/feed/in/anesu-gandiwa" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-slate-400 transition-colors hover:text-slate-900">
+                    <a href="https://www.linkedin.com/in/anesu-gandiwa/" target="_blank" rel="noopener" aria-label="LinkedIn" class="text-slate-400 transition-colors hover:text-slate-900">
                         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path d="M6.94 5C6.94 5.53 6.73 6.04 6.35 6.41C5.98 6.79 5.47 7 4.94 7C4.41 7 3.9 6.79 3.53 6.41C3.15 6.04 2.94 5.53 2.94 5C2.94 4.47 3.15 3.96 3.53 3.58C3.9 3.21 4.41 3 4.94 3C5.47 3 5.98 3.21 6.35 3.58C6.73 3.96 6.94 4.47 6.94 5ZM7 8.48H3V21H7V8.48ZM13.32 8.48H9.34V21H13.28V14.43C13.28 10.77 18.05 10.43 18.05 14.43V21H22V13.07C22 6.9 14.94 7.13 13.28 10.16L13.32 8.48Z" fill="currentColor" />
                         </svg>

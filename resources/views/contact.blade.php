@@ -1,6 +1,10 @@
 @extends('Layouts.website')
 
 @section('title', 'Contact — Anesu Gandiwa')
+
+@push('head')
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11" defer></script>
+@endpush
 @section('description', 'Get in touch with Anesu Gandiwa, software engineer in Harare, Zimbabwe, for web, mobile and chatbot development projects.')
 
 @section('body')

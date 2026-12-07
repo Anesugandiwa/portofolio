@@ -42,7 +42,7 @@
                 'description' => 'Software engineer based in Harare, Zimbabwe, building web and mobile applications with Laravel, Spring Boot, Angular, Vue and Flutter.',
                 'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Harare', 'addressCountry' => 'ZW'],
                 'knowsAbout' => ['Software Engineering', 'Web Development', 'Mobile App Development', 'Laravel', 'Spring Boot', 'Angular', 'Vue.js', 'Flutter', 'Chatbots'],
-                'sameAs' => ['https://github.com/Anesugandiwa', 'https://www.linkedin.com/in/anesu-gandiwa'],
+                'sameAs' => ['https://github.com/Anesugandiwa', 'https://www.linkedin.com/in/anesu-gandiwa/'],
             ],
             [
                 '@type' => 'WebSite',
@@ -63,7 +63,7 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    @stack('head')
 </head>
 <body class="flex min-h-screen flex-col">
     @include('Layouts.navigation')
